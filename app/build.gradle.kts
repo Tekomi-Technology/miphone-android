@@ -14,7 +14,7 @@ plugins {
     alias(libs.plugins.navigation)
 }
 
-val packageName = "org.linphone"
+val packageName = "vn.tekomi.miphone"
 val useDifferentPackageNameForDebugBuild = false
 
 val sdkPath = providers.gradleProperty("LinphoneSdkBuildDir").get()
@@ -106,8 +106,8 @@ android {
         applicationId = packageName
         minSdk = 28 // Android 9 (Pie)
         targetSdk = 37 // Android 17 (Cinnamon Bun)
-        versionCode = 602011 // 6.02.011
-        versionName = "6.2.11"
+        versionCode = 20000 // miPhone 2.0.0 (Linphone 6.2.11)
+        versionName = "2.0.0"
 
         manifestPlaceholders["appAuthRedirectScheme"] = packageName
 
@@ -122,7 +122,7 @@ android {
         variant.outputs
             .map { it as com.android.build.gradle.internal.api.BaseVariantOutputImpl }
             .forEach { output ->
-                output.outputFileName = "linphone-android-${variant.buildType.name}-$gitVersion.apk"
+                output.outputFileName = "miphone-android-${variant.buildType.name}-$gitVersion.apk"
             }
     }
 
@@ -148,6 +148,7 @@ android {
 
     buildTypes {
         getByName("debug") {
+            ndk { abiFilters += listOf("x86_64") } // emulator
             if (useDifferentPackageNameForDebugBuild) {
                 applicationIdSuffix = ".debug"
             }

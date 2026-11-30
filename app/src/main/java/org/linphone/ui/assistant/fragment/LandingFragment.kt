@@ -54,6 +54,8 @@ class LandingFragment : GenericFragment() {
 
     private lateinit var binding: AssistantLandingFragmentBinding
 
+    private var skippedToThirdPartyLogin = false
+
     private val viewModel: AccountLoginViewModel by navGraphViewModels(
         R.id.assistant_nav_graph
     )
@@ -141,9 +143,14 @@ class LandingFragment : GenericFragment() {
             }
         }
 
+        // The event can fire while the permissions screen is still on top; navigation then
+        // happens from onResume once this fragment is actually the current destination.
         viewModel.skipLandingToThirdPartySipAccountEvent.observe(viewLifecycleOwner) {
-            it.consume {
-                goToLoginThirdPartySipAccountFragment(true)
+            if (findNavController().currentDestination?.id == R.id.landingFragment) {
+                it.consume {
+                    skippedToThirdPartyLogin = true
+                    goToLoginThirdPartySipAccountFragment(true)
+                }
             }
         }
 
@@ -155,6 +162,14 @@ class LandingFragment : GenericFragment() {
                 viewModel.internationalPrefix.postValue(dialPlan.countryCallingCode)
                 viewModel.internationalPrefixIsoCountryCode.postValue(dialPlan.isoCountryCode)
             }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (!skippedToThirdPartyLogin && corePreferences.assistantDirectlyGoToThirdPartySipAccountLogin) {
+            skippedToThirdPartyLogin = true
+            goToLoginThirdPartySipAccountFragment(true)
         }
     }
 

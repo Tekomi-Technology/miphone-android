@@ -12,3 +12,8 @@ app/release/
 .idea/
 app/bc-android.keystore
 .kotlin/
+
+# miPhone: Firebase config and signing material stay out of the public repo
+app/google-services.json
+*.keystore
+*.jks

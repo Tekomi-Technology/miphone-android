@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!DOCTYPE resources [
-<!ENTITY appName "Linphone">
+<!ENTITY appName "miPhone">
 ]>
 <resources>
     <string name="sip_address">Indirizzo Di registrazione SIP</string>
@@ -863,10 +863,7 @@
     <string name="welcome_page_title">Benvenuto</string>
     <string name="welcome_page_subtitle">in &appName;</string>
     <string name="notification_keep_app_alive_description">Questa notifica tiene viva l\'app quando è in secondo piano</string>
-    <string name="welcome_page_1_message">Un\'app di comunicazione <b>sicura</b>, <b>open source</b> e <b>francese</b>.</string>
-    <string name="welcome_page_2_message">Le tue comunicazioni sono al sicuro grazie alla <b>cifratura end-to-end</b>.</string>
     <string name="welcome_page_3_title">Open source</string>
-    <string name="welcome_page_3_message">Un\'applicazione <b>gratuita</b> e open source dal <b>2001</b>.</string>
     <string name="new_account_configured_toast">Nuovo account configurato</string>
     <string name="export_file_to_media_store_error_toast">Errore durante l\'esportazione del file nella galleria</string>
     <string name="assistant_dialog_general_terms_label">condizioni generali</string>

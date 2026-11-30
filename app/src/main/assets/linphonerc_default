@@ -2,7 +2,7 @@
 ## Start of default rc
 
 [sip]
-contact="Linphone Android" <sip:linphone.android@unknown-host>
+contact="miPhone" <sip:miphone@unknown-host>
 use_ipv6=1
 keepalive_period=30000
 sip_port=-1
@@ -25,6 +25,8 @@ automatically_initiate=0
 automatically_accept_direction=2 #receive only
 
 [app]
+default_domain=td1.tekomi.vn
+push_notification_domains=td1.tekomi.vn
 tunnel=disabled
 auto_download_incoming_voice_recordings=1
 auto_download_incoming_icalendars=1
@@ -34,9 +36,9 @@ host=
 port=443
 
 [misc]
-log_collection_upload_server_url=https://files.linphone.org/http-file-transfer-server/hft.php
-file_transfer_server_url=https://files.linphone.org/http-file-transfer-server/hft.php
-version_check_url_root=https://download.linphone.org/releases
+log_collection_upload_server_url=
+file_transfer_server_url=
+version_check_url_root=
 max_calls=10
 history_max_size=100
 conference_layout=1
@@ -52,9 +54,16 @@ return_empty_friends=1
 imdn_to_everybody_threshold=1
 
 [ui]
-contacts_filter=sip.linphone.org
+contacts_filter=td1.tekomi.vn
+assistant_hide_create_account=1
+assistant_go_directly_to_third_party_sip_account_login=1
+assistant_third_party_sip_account_domain=td1.tekomi.vn
+assistant_third_party_sip_account_transport=tcp
+disable_chat_feature=1
+disable_meetings_feature=1
+enable_secure_mode=0
 
 [account_creator]
-url=https://subscribe.linphone.org/api/
+url=
 
 ## End of default rc
