@@ -18,7 +18,9 @@ data class VpnProfile(
     val sipHost: String,
     /** udp | tcp | tls */
     val sipTransport: String,
-    val sipPort: Int = -1
+    val sipPort: Int = -1,
+    /** SIP domain of the enrolled extension (accounts with this domain or td1.tekomi.vn use the tunnel) */
+    val sipDomain: String = "td1.tekomi.vn"
 )
 
 class VpnStore(context: Context) {
@@ -46,7 +48,8 @@ class VpnStore(context: Context) {
                 Config.parse(BufferedReader(StringReader(text))),
                 prefs.getString("sip_host", null) ?: DEFAULT_SIP_HOST,
                 prefs.getString("sip_transport", null) ?: DEFAULT_SIP_TRANSPORT,
-                prefs.getInt("sip_port", -1)
+                prefs.getInt("sip_port", -1),
+                prefs.getString("sip_domain", null) ?: "td1.tekomi.vn"
             )
         } catch (e: Exception) {
             null
@@ -59,6 +62,7 @@ class VpnStore(context: Context) {
             .putString("sip_host", profile.sipHost)
             .putString("sip_transport", profile.sipTransport)
             .putInt("sip_port", profile.sipPort)
+            .putString("sip_domain", profile.sipDomain)
             .remove("pending_private_key")
             .apply()
     }

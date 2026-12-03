@@ -141,7 +141,8 @@ object VpnController {
         for (account in core.accountList) {
             val params = account.params
             val identity = params.identityAddress ?: continue
-            if (identity.domain != SecureSip.TEKOMI_DOMAIN) continue
+            val domains = setOf(SecureSip.TEKOMI_DOMAIN, profile?.sipDomain ?: SecureSip.TEKOMI_DOMAIN)
+            if (identity.domain !in domains) continue
             val key = identity.asStringUriOnly()
             val saved = config.getString(ORIG_SECTION, key, null)
             val clone = params.clone()

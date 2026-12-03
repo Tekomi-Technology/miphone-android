@@ -103,7 +103,8 @@ object EnrollClient {
             config,
             sipHost,
             sip.optString("sip_transport", sip.optString("transport", VpnStore.DEFAULT_SIP_TRANSPORT)).lowercase(),
-            sip.optInt("sip_port", sip.optInt("port", -1))
+            sip.optInt("sip_port", sip.optInt("port", -1)),
+            sip.optString("sip_domain", sip.optString("domain", o.optString("domain", "td1.tekomi.vn"))).ifEmpty { "td1.tekomi.vn" }
         )
     }
 
