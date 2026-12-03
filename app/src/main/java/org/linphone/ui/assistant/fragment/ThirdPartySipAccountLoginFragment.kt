@@ -64,6 +64,9 @@ class ThirdPartySipAccountLoginFragment : GenericFragment() {
             val transport = viewModel.availableTransports[position]
             Log.i("$TAG Selected transport updated [$transport]")
             viewModel.transport.value = transport
+            if (viewModel.selectedTransportIndex.value != null) {
+                viewModel.selectedTransportIndex.value = position
+            }
         }
 
         override fun onNothingSelected(parent: AdapterView<*>?) {
@@ -144,8 +147,10 @@ class ThirdPartySipAccountLoginFragment : GenericFragment() {
             }
         }
 
-        viewModel.defaultTransportIndexEvent.observe(viewLifecycleOwner) {
-            it.consume { index ->
+        // Not a one-shot Event: the fragment view can be re-created (e.g. after the permissions screen)
+        // and must restore the default (or user-chosen) transport each time, otherwise it falls back to UDP.
+        viewModel.selectedTransportIndex.observe(viewLifecycleOwner) { index ->
+            if (index in 0 until adapter.count && binding.transport.selectedItemPosition != index) {
                 binding.transport.setSelection(index)
             }
         }

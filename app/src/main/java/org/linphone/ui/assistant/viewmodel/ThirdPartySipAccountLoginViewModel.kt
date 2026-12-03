@@ -83,9 +83,8 @@ class ThirdPartySipAccountLoginViewModel
         MutableLiveData()
     }
 
-    val defaultTransportIndexEvent: MutableLiveData<Event<Int>> by lazy {
-        MutableLiveData()
-    }
+    /** Index in [availableTransports]; null until the configured default has been read. */
+    val selectedTransportIndex = MutableLiveData<Int>()
 
     val availableTransports = arrayListOf<String>()
 
@@ -164,7 +163,8 @@ class ThirdPartySipAccountLoginViewModel
             } else {
                 availableTransports.size - 1
             }
-            defaultTransportIndexEvent.postValue(Event(index))
+            Log.i("$TAG Default transport is [$defaultTransport], index [$index]")
+            selectedTransportIndex.postValue(index)
         }
     }
 

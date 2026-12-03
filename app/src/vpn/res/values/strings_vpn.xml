@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vpn_title">Private connection (VPN)</string>
+    <string name="vpn_toggle">Connect to the PBX through the VPN</string>
+    <string name="vpn_status">Status: %s</string>
+    <string name="vpn_state_up">connected</string>
+    <string name="vpn_state_down">off</string>
+    <string name="vpn_state_connecting">connecting…</string>
+    <string name="vpn_no_profile">No VPN profile yet. Scan the QR code from the PBX web portal or enter the code.</string>
+    <string name="vpn_enroll_section">Set up from the PBX portal</string>
+    <string name="vpn_scan_qr">Scan QR code</string>
+    <string name="vpn_scan_prompt">Scan the VPN QR code shown on the PBX portal</string>
+    <string name="vpn_url_hint">PBX address (https://…)</string>
+    <string name="vpn_code_hint">Provisioning code</string>
+    <string name="vpn_enroll">Activate</string>
+    <string name="vpn_enrolling">Activating…</string>
+    <string name="vpn_enroll_ok">VPN profile saved. Turn the switch on to connect.</string>
+    <string name="vpn_enroll_failed">Activation failed: %s</string>
+    <string name="vpn_code_missing">Enter the provisioning code first</string>
+    <string name="vpn_qr_invalid">This QR code is not a miPhone VPN code</string>
+    <string name="vpn_manual_section">Manual setup (.conf)</string>
+    <string name="vpn_conf_hint">Paste a WireGuard configuration ([Interface] … [Peer] …)</string>
+    <string name="vpn_sip_host_hint">SIP address inside the VPN (default 10.99.0.1)</string>
+    <string name="vpn_sip_transport_hint">SIP transport inside the VPN: udp, tcp or tls (default tcp)</string>
+    <string name="vpn_import_conf">Import configuration</string>
+    <string name="vpn_import_ok">Configuration imported</string>
+    <string name="vpn_import_failed">Invalid configuration: %s</string>
+    <string name="vpn_tips_section">Receiving calls in the background</string>
+    <string name="vpn_always_on_tip">Only traffic to the PBX goes through this VPN; the rest of your internet is not affected. To receive calls reliably, open the system VPN settings, tap miPhone and turn on \"Always-on VPN\".</string>
+    <string name="vpn_open_settings">Open VPN settings</string>
+    <string name="vpn_remove">Remove VPN profile</string>
+    <string name="vpn_consent_denied">VPN permission was not granted</string>
+</resources>

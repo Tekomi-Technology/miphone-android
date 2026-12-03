@@ -15,5 +15,6 @@ app/bc-android.keystore
 
 # miPhone: Firebase config and signing material stay out of the public repo
 app/google-services.json
+app/src/*/google-services.json
 *.keystore
 *.jks

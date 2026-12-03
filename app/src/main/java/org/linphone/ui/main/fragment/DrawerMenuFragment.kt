@@ -84,6 +84,14 @@ class DrawerMenuFragment : GenericMainFragment() {
             (requireActivity() as MainActivity).closeDrawerMenu()
         }
 
+        if (org.linphone.variant.VariantHooks.HAS_VPN_SCREEN) {
+            binding.vpn.visibility = View.VISIBLE
+            binding.vpn.setOnClickListener {
+                org.linphone.variant.VariantHooks.openVpnScreen(requireActivity())
+                (requireActivity() as MainActivity).closeDrawerMenu()
+            }
+        }
+
         binding.setHelpClickedListener {
             val navController = (requireActivity() as MainActivity).findNavController()
             navController.navigate(R.id.action_global_helpFragment)

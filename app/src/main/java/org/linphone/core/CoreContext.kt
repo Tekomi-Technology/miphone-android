@@ -707,6 +707,7 @@ class CoreContext
         }
 
         computeUserAgent()
+        org.linphone.variant.VariantHooks.beforeCoreStart(context, core)
         Log.i("$TAG Core has been configured with user-agent [${core.userAgent}], starting it")
         core.start()
     }
@@ -714,6 +715,7 @@ class CoreContext
     @WorkerThread
     fun onCoreStarted() {
         Log.i("$TAG Core started, updating configuration if required")
+        org.linphone.variant.VariantHooks.onCoreStarted(core)
         core.videoCodecPriorityPolicy = CodecPriorityPolicy.Auto
 
         // Set in the Core the list of directories from which it is allowed to delete a file related to a chat message

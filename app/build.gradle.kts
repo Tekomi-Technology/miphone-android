@@ -109,12 +109,37 @@ android {
         versionCode = 20000 // miPhone 2.0.0 (Linphone 6.2.11)
         versionName = "2.0.0"
 
-        manifestPlaceholders["appAuthRedirectScheme"] = packageName
-
         ndk {
             //noinspection ChromeOsAbiSupport
             abiFilters += listOf("armeabi-v7a", "arm64-v8a")
         }
+    }
+
+    // miPhone variants (see VARIANTS.md):
+    //  std: current behaviour (UDP/TCP 5060, no VPN code)
+    //  tls: SIP over TLS 5061 + mandatory SRTP (no VPN code)
+    //  vpn: tls + embedded WireGuard (separate application id, VpnService only in this flavor)
+    flavorDimensions += "variant"
+    productFlavors {
+        create("std") {
+            dimension = "variant"
+            isDefault = true
+        }
+        create("tls") {
+            dimension = "variant"
+            versionNameSuffix = "-tls"
+        }
+        create("vpn") {
+            dimension = "variant"
+            applicationIdSuffix = ".vpn"
+            versionNameSuffix = "-vpn"
+        }
+    }
+    productFlavors.all {
+        val appId = packageName + (applicationIdSuffix ?: "")
+        manifestPlaceholders["appAuthRedirectScheme"] = appId
+        resValue("string", "file_provider", "$appId.fileprovider")
+        resValue("string", "linphone_openid_callback_scheme", appId)
     }
 
     applicationVariants.all {
@@ -122,7 +147,7 @@ android {
         variant.outputs
             .map { it as com.android.build.gradle.internal.api.BaseVariantOutputImpl }
             .forEach { output ->
-                output.outputFileName = "miphone-android-${variant.buildType.name}-$gitVersion.apk"
+                output.outputFileName = "miphone-android-${variant.flavorName}-${variant.buildType.name}-$gitVersion.apk"
             }
     }
 
@@ -160,12 +185,6 @@ android {
             println("Debug flavor app version is [$appVersion], app branch is [$appBranch]")
             resValue("string", "linphone_app_version", appVersion)
             resValue("string", "linphone_app_branch", appBranch)
-            if (useDifferentPackageNameForDebugBuild) {
-                resValue("string", "file_provider", "$packageName.debug.fileprovider")
-            } else {
-                resValue("string", "file_provider", "$packageName.fileprovider")
-            }
-            resValue("string", "linphone_openid_callback_scheme", packageName)
 
             if (crashlyticsAvailable) {
                 val path = File("$sdkPath/libs-debug/").toString()
@@ -191,8 +210,6 @@ android {
             println("Release flavor app version is [$appVersion], app branch is [$appBranch]")
             resValue("string", "linphone_app_version", appVersion)
             resValue("string", "linphone_app_branch", appBranch)
-            resValue("string", "file_provider", "$packageName.fileprovider")
-            resValue("string", "linphone_openid_callback_scheme", packageName)
 
             if (crashlyticsAvailable) {
                 val path = File("$sdkPath/libs-debug/").toString()
@@ -203,6 +220,13 @@ android {
             }
             buildConfigField("Boolean", "CRASHLYTICS_ENABLED", crashlyticsAvailable.toString())
         }
+    }
+
+    sourceSets {
+        getByName("tls").java.srcDir("src/secure/java")
+        getByName("tls").assets.srcDir("src/secure/assets")
+        getByName("vpn").java.srcDir("src/secure/java")
+        getByName("vpn").assets.srcDir("src/secure/assets")
     }
 
     compileOptions {
@@ -268,6 +292,11 @@ dependencies {
     implementation(libs.openid.appauth)
 
     implementation(libs.linphone)
+
+    // vpn flavor only: https://git.zx2c4.com/wireguard-android Apache v2.0
+    "vpnImplementation"("com.wireguard.android:tunnel:1.0.20230706")
+    // vpn flavor only: https://github.com/journeyapps/zxing-android-embedded Apache v2.0 (QR provisioning)
+    "vpnImplementation"("com.journeyapps:zxing-android-embedded:4.3.0")
 }
 
 configure<org.jlleitschuh.gradle.ktlint.KtlintExtension> {

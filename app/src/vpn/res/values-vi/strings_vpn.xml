@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="vpn_title">Kết nối riêng (VPN)</string>
+    <string name="vpn_toggle">Kết nối tổng đài qua VPN</string>
+    <string name="vpn_status">Trạng thái: %s</string>
+    <string name="vpn_state_up">đã kết nối</string>
+    <string name="vpn_state_down">đang tắt</string>
+    <string name="vpn_state_connecting">đang kết nối…</string>
+    <string name="vpn_no_profile">Chưa có cấu hình VPN. Quét mã QR trên web tổng đài hoặc nhập mã kích hoạt.</string>
+    <string name="vpn_enroll_section">Cài đặt từ web tổng đài</string>
+    <string name="vpn_scan_qr">Quét mã QR</string>
+    <string name="vpn_scan_prompt">Quét mã QR VPN trên web tổng đài</string>
+    <string name="vpn_url_hint">Địa chỉ tổng đài (https://…)</string>
+    <string name="vpn_code_hint">Mã kích hoạt</string>
+    <string name="vpn_enroll">Kích hoạt</string>
+    <string name="vpn_enrolling">Đang kích hoạt…</string>
+    <string name="vpn_enroll_ok">Đã lưu cấu hình VPN. Bật công tắc để kết nối.</string>
+    <string name="vpn_enroll_failed">Kích hoạt thất bại: %s</string>
+    <string name="vpn_code_missing">Hãy nhập mã kích hoạt trước</string>
+    <string name="vpn_qr_invalid">Mã QR này không phải mã VPN của miPhone</string>
+    <string name="vpn_manual_section">Nhập cấu hình thủ công (.conf)</string>
+    <string name="vpn_conf_hint">Dán cấu hình WireGuard ([Interface] … [Peer] …)</string>
+    <string name="vpn_sip_host_hint">Địa chỉ SIP trong VPN (mặc định 10.99.0.1)</string>
+    <string name="vpn_sip_transport_hint">Giao thức SIP trong VPN: udp, tcp hoặc tls (mặc định tcp)</string>
+    <string name="vpn_import_conf">Nhập cấu hình</string>
+    <string name="vpn_import_ok">Đã nhập cấu hình</string>
+    <string name="vpn_import_failed">Cấu hình không hợp lệ: %s</string>
+    <string name="vpn_tips_section">Nhận cuộc gọi khi app chạy nền</string>
+    <string name="vpn_always_on_tip">VPN này chỉ chuyển lưu lượng tới tổng đài, Internet còn lại không bị ảnh hưởng. Để nhận cuộc gọi ổn định, mở cài đặt VPN của máy, chọn miPhone và bật \"VPN luôn bật\".</string>
+    <string name="vpn_open_settings">Mở cài đặt VPN</string>
+    <string name="vpn_remove">Xoá cấu hình VPN</string>
+    <string name="vpn_consent_denied">Chưa được cấp quyền VPN</string>
+</resources>
