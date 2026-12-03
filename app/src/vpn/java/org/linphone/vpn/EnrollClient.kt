@@ -19,7 +19,20 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 object EnrollClient {
-    const val DEFAULT_URL = "https://td1.tekomi.vn"
+    const val DEFAULT_URL = "https://td1.tekomi.vn/pbx-admin/api/vpn/enroll"
+
+    class EnrollException(val status: Int, val code: String) : Exception("$code (HTTP $status)")
+
+    /** The QR "url" is the full enroll endpoint; a bare host/base URL is completed. */
+    fun endpointUrl(input: String): String {
+        var u = input.trim().trimEnd('/')
+        if (!u.startsWith("http://") && !u.startsWith("https://")) u = "https://$u"
+        return when {
+            u.endsWith("/vpn/enroll") -> u
+            u.endsWith("/pbx-admin") -> "$u/api/vpn/enroll"
+            else -> "$u/pbx-admin/api/vpn/enroll"
+        }
+    }
 
     /** QR payload: {"url": "...", "code": "..."}; a bare code is accepted too. */
     fun parseQr(text: String): Pair<String, String> {
@@ -33,13 +46,14 @@ object EnrollClient {
 
     /** Blocking; call off the UI thread. */
     fun enroll(baseUrl: String, code: String, keyPair: KeyPair): VpnProfile {
-        val url = URL(baseUrl.trimEnd('/') + "/api/vpn/enroll")
+        val url = URL(endpointUrl(baseUrl))
         val conn = url.openConnection() as HttpURLConnection
         conn.requestMethod = "POST"
         conn.connectTimeout = 15000
         conn.readTimeout = 15000
         conn.doOutput = true
         conn.setRequestProperty("Content-Type", "application/json")
+        conn.setRequestProperty("X-Device-Name", "${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}".take(64))
         val body = JSONObject()
             .put("code", code.trim())
             .put("public_key", keyPair.publicKey.toBase64())
@@ -48,8 +62,8 @@ object EnrollClient {
         val text = (if (status in 200..299) conn.inputStream else conn.errorStream)
             ?.bufferedReader()?.use { it.readText() }.orEmpty()
         if (status !in 200..299) {
-            val msg = try { JSONObject(text).optString("error", text) } catch (e: Exception) { text }
-            throw IllegalStateException("HTTP $status: $msg")
+            val code = try { JSONObject(text).optString("error", "") } catch (e: Exception) { "" }
+            throw EnrollException(status, code.ifEmpty { "http_$status" })
         }
         return profileFromResponse(JSONObject(text), keyPair)
     }

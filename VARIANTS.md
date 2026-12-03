@@ -60,7 +60,7 @@ flavor additionally needs a client for `vn.tekomi.miphone.vpn` (put a file in
 - Profile setup (VPN screen, drawer menu entry "VPN"):
   1. Scan the QR from the PBX portal: JSON `{"url": "...", "code": "..."}`, or type URL + code.
      The app generates a WireGuard key pair on the device and calls
-     `POST {url}/api/vpn/enroll {"code", "public_key"}`; the private key never leaves the phone.
+     `POST https://td1.tekomi.vn/pbx-admin/api/vpn/enroll {"code", "public_key"}` (the QR `url` is the full endpoint; header `X-Device-Name`); the private key never leaves the phone.
   2. Manual fallback: paste a wg-quick `.conf`, optionally the SIP host/transport inside the VPN.
   The profile is stored in `EncryptedSharedPreferences`.
 - When the tunnel is up, Tekomi accounts get server address **and** route

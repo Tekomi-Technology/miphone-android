@@ -219,8 +219,17 @@ class VpnActivity : AppCompatActivity() {
                     refresh()
                 }
             } catch (e: Exception) {
+                val reason = when ((e as? EnrollClient.EnrollException)?.code) {
+                    "code_not_found" -> getString(R.string.vpn_err_not_found)
+                    "code_expired" -> getString(R.string.vpn_err_expired)
+                    "code_already_used" -> getString(R.string.vpn_err_used)
+                    "vpn_disabled_for_tenant" -> getString(R.string.vpn_err_disabled)
+                    "vpn_quota_reached" -> getString(R.string.vpn_err_quota)
+                    "rate_limited" -> getString(R.string.vpn_err_rate)
+                    else -> e.message ?: e.javaClass.simpleName
+                }
                 runOnUiThread {
-                    toast(getString(R.string.vpn_enroll_failed, e.message ?: e.javaClass.simpleName))
+                    toast(getString(R.string.vpn_enroll_failed, reason))
                     refresh()
                 }
             }

@@ -30,4 +30,10 @@
     <string name="vpn_open_settings">Open VPN settings</string>
     <string name="vpn_remove">Remove VPN profile</string>
     <string name="vpn_consent_denied">VPN permission was not granted</string>
+    <string name="vpn_err_not_found">code not found, check the code</string>
+    <string name="vpn_err_expired">the code has expired (15 minutes), create a new one</string>
+    <string name="vpn_err_used">the code was already used, create a new one</string>
+    <string name="vpn_err_disabled">VPN is not enabled for your company</string>
+    <string name="vpn_err_quota">VPN device limit reached, ask your administrator</string>
+    <string name="vpn_err_rate">too many attempts, wait a minute</string>
 </resources>

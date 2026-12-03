@@ -30,4 +30,10 @@
     <string name="vpn_open_settings">Mở cài đặt VPN</string>
     <string name="vpn_remove">Xoá cấu hình VPN</string>
     <string name="vpn_consent_denied">Chưa được cấp quyền VPN</string>
+    <string name="vpn_err_not_found">không tìm thấy mã, hãy kiểm tra lại</string>
+    <string name="vpn_err_expired">mã đã hết hạn (15 phút), hãy tạo mã mới</string>
+    <string name="vpn_err_used">mã đã được dùng, hãy tạo mã mới</string>
+    <string name="vpn_err_disabled">công ty bạn chưa bật VPN</string>
+    <string name="vpn_err_quota">đã đủ số thiết bị VPN, liên hệ quản trị viên</string>
+    <string name="vpn_err_rate">thử quá nhiều lần, đợi một phút</string>
 </resources>
