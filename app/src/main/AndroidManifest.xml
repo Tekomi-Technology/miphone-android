@@ -143,6 +143,12 @@
             android:resizeableActivity="true" />
 
         <activity
+            android:name="org.linphone.variant.ConnectionModeActivity"
+            android:exported="false"
+            android:label="@string/connection_title"
+            android:theme="@style/Theme.AppCompat.DayNight.NoActionBar" />
+
+        <activity
             android:name=".ui.sso.SingleSignOnActivity"
             android:windowSoftInputMode="adjustResize"
             android:launchMode="singleTask"

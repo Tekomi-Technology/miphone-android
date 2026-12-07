@@ -26,6 +26,7 @@ import com.journeyapps.barcodescanner.ScanOptions
 import com.wireguard.crypto.KeyPair
 import java.util.concurrent.Executors
 import org.linphone.R
+import org.linphone.variant.ConnectionMode
 
 class VpnActivity : AppCompatActivity() {
     private val io = Executors.newSingleThreadExecutor()
@@ -43,7 +44,7 @@ class VpnActivity : AppCompatActivity() {
         ActivityResultContracts.StartActivityForResult()
     ) {
         if (VpnController.consentIntent(this) == null && pendingEnable) {
-            VpnController.setEnabled(true)
+            ConnectionMode.switchTo(this, ConnectionMode.VPN)
         } else {
             toggle.isChecked = false
             toast(getString(R.string.vpn_consent_denied))
@@ -137,6 +138,9 @@ class VpnActivity : AppCompatActivity() {
             VpnController.removeProfile()
             refresh()
         }
+        button(R.string.connection_title) {
+            startActivity(Intent(this, org.linphone.variant.ConnectionModeActivity::class.java))
+        }
 
         TextView(this).apply {
             text = "WireGuard® (wireguard-android, Apache 2.0; wireguard-go, MIT). QR: ZXing (Apache 2.0). " +
@@ -185,7 +189,7 @@ class VpnActivity : AppCompatActivity() {
                 "SIP: ${profile.sipHost} (${profile.sipTransport})"
         }
         toggle.isEnabled = profile != null
-        toggle.isChecked = VpnController.store.enabled
+        toggle.isChecked = ConnectionMode.get(this) == ConnectionMode.VPN
     }
 
     private fun onToggle(checked: Boolean) {
@@ -197,7 +201,8 @@ class VpnActivity : AppCompatActivity() {
                 return
             }
         }
-        VpnController.setEnabled(checked)
+        // The switch IS the connection mode: VPN on = "vpn" mode, off = back to "tls".
+        ConnectionMode.switchTo(this, if (checked) ConnectionMode.VPN else ConnectionMode.TLS)
     }
 
     private fun enroll() {
@@ -225,7 +230,9 @@ class VpnActivity : AppCompatActivity() {
                     "code_already_used" -> getString(R.string.vpn_err_used)
                     "vpn_disabled_for_tenant" -> getString(R.string.vpn_err_disabled)
                     "vpn_quota_reached" -> getString(R.string.vpn_err_quota)
-                    "rate_limited" -> getString(R.string.vpn_err_rate)
+                    "rate_limited", "http_429" -> getString(R.string.vpn_err_rate)
+                    "http_410" -> getString(R.string.vpn_err_expired)
+                    "http_404" -> getString(R.string.vpn_err_not_found)
                     else -> e.message ?: e.javaClass.simpleName
                 }
                 runOnUiThread {

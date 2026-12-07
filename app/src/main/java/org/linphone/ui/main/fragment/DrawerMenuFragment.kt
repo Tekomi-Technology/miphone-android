@@ -84,12 +84,16 @@ class DrawerMenuFragment : GenericMainFragment() {
             (requireActivity() as MainActivity).closeDrawerMenu()
         }
 
-        if (org.linphone.variant.VariantHooks.HAS_VPN_SCREEN) {
-            binding.vpn.visibility = View.VISIBLE
-            binding.vpn.setOnClickListener {
-                org.linphone.variant.VariantHooks.openVpnScreen(requireActivity())
-                (requireActivity() as MainActivity).closeDrawerMenu()
-            }
+        binding.vpn.setText(R.string.connection_title)
+        binding.vpn.visibility = View.VISIBLE
+        binding.vpn.setOnClickListener {
+            startActivity(
+                android.content.Intent(
+                    requireActivity(),
+                    org.linphone.variant.ConnectionModeActivity::class.java
+                )
+            )
+            (requireActivity() as MainActivity).closeDrawerMenu()
         }
 
         binding.setHelpClickedListener {

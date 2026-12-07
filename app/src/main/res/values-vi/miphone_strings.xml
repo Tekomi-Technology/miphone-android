@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="connection_title">Kết nối</string>
+    <string name="connection_intro">Chọn cách miPhone kết nối tới tổng đài. Thay đổi áp dụng ngay, không cần khởi động lại.</string>
+    <string name="connection_mode_standard">Thường</string>
+    <string name="connection_mode_standard_desc">SIP qua TCP/UDP (cổng 5060). Mã hoá âm thanh là tuỳ chọn.</string>
+    <string name="connection_mode_tls">TLS</string>
+    <string name="connection_mode_tls_desc">SIP qua TLS (cổng 5061), kiểm tra chứng chỉ máy chủ và bắt buộc mã hoá âm thanh SRTP. Phía bên kia phải hỗ trợ SRTP, nếu không cuộc gọi sẽ không thông.</string>
+    <string name="connection_mode_vpn">VPN</string>
+    <string name="connection_mode_vpn_desc">TLS + SRTP, và SIP đi qua đường hầm WireGuard riêng tới tổng đài (chỉ lưu lượng tới tổng đài đi qua VPN).</string>
+    <string name="connection_vpn_needs_profile">Chưa cài VPN. Hãy quét mã QR hoặc nhập mã trên web tổng đài trước.</string>
+    <string name="connection_setup_vpn">Cài đặt VPN</string>
+    <string name="connection_manage_vpn">Cài đặt VPN</string>
+    <string name="connection_button_label">Kết nối: %s</string>
+    <string name="connection_mode_standard_short">Thường</string>
+    <string name="connection_mode_tls_short">TLS</string>
+    <string name="connection_mode_vpn_short">VPN</string>
+</resources>

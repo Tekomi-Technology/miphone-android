@@ -1,41 +1,45 @@
 # miPhone build variants (Android)
 
-Three product flavors (dimension `variant`) are built from the same sources, so that a
-different build can be submitted if a store rejects one of them.
+Two product flavors (dimension `variant`) are built from the same sources. The **connection mode**
+is chosen at runtime in the app ("Kết nối" / "Connection"), so there are only two store listings
+and the VPN permission/declaration never touches the main one.
 
-| Flavor | Application id | SIP signalling | Media | VPN code / permission |
+| Flavor | Application id | Connection modes (runtime) | Default | VPN code / permission |
 |---|---|---|---|---|
-| `std` | `vn.tekomi.miphone` | UDP/TCP 5060 (default TCP), as before | SRTP optional (as before) | none |
-| `tls` | `vn.tekomi.miphone` | TLS 5061, server certificate + CN verified | SRTP (SDES) **mandatory** | none |
-| `vpn` | `vn.tekomi.miphone.vpn` | like `tls` on the public network; inside the tunnel the transport given by the PBX (default TCP to `10.99.0.1`) | SRTP mandatory | WireGuard (`VpnService`, `BIND_VPN_SERVICE`) |
+| `std` (app "miPhone") | `vn.tekomi.miphone` | Standard, TLS | Standard | none |
+| `vpn` (app "miPhone VPN") | `vn.tekomi.miphone.vpn` | Standard, TLS, VPN | TLS | WireGuard (`VpnService`, `BIND_VPN_SERVICE`) |
 
-`std` behaves exactly like the original build: its `VariantHooks` are empty and the VPN menu
-entry stays hidden. `std` and `tls` share the application id, so they are the same Play
-listing / App Store app; ship one or the other. `vpn` has its own id so that the VPN
-declaration (Play) and the Network Extension entitlement (Apple) never touch the main listing.
+Modes (stored in SharedPreferences `miphone_variant` / `connection_mode` = `standard` | `tls` | `vpn`):
+
+- **standard**: as the original build: UDP/TCP 5060 (login default TCP), SRTP optional.
+- **tls**: TLS 5061 with server certificate + CN verification, SRTP (SDES) **mandatory**, Tekomi
+  accounts moved to TLS. Leaving it (back to standard) resets media encryption to none / not mandatory.
+- **vpn**: tls + WireGuard split tunnel to the PBX; REGISTER goes to the SIP address inside the
+  VPN. Selectable only once a VPN profile has been enrolled; removing the profile falls back to tls.
+
+Switching applies immediately (settings + re-register), no restart. The screen is reachable from
+the drawer menu ("Kết nối") **and before login** (floating "Kết nối: <mode>" button on the welcome
+and assistant screens; in the VPN app it leads to the VPN enrollment too).
 
 ## Source layout
 
 ```
-app/src/main      common code (Linphone fork); calls org.linphone.variant.VariantHooks
-app/src/std       VariantHooks: no-op
-app/src/tls       VariantHooks: SecureSip only
-app/src/secure    shared by tls + vpn: SecureSip.kt (TLS + mandatory SRTP, account migration),
-                  assets/linphonerc_default + assistant_third_party_default_values (TLS/SRTP defaults)
+app/src/main      common code; org.linphone.variant.{ConnectionMode, SecureSip, ConnectionModeActivity,
+                  ConnectionModeButton}; calls VariantHooks
+app/src/std       VariantHooks (HAS_VPN=false, VPN hooks are no-ops)
 app/src/vpn       VariantHooks + org.linphone.vpn.* (WireGuard tunnel, enrollment, VPN screen),
                   AndroidManifest.xml (VpnService), strings
 app/src/vpnDebug  debug only: VPN screen exported so `adb shell am start` can open it
 ```
 
 Only the `vpn` flavor depends on `com.wireguard.android:tunnel` and
-`com.journeyapps:zxing-android-embedded` (`vpnImplementation`), so `std`/`tls` APKs contain no
+`com.journeyapps:zxing-android-embedded` (`vpnImplementation`), so `std` APKs contain no
 WireGuard classes, native library, service or permission (checked with `aapt2 dump`).
 
 ## Building
 
 ```bash
 ./gradlew assembleStdRelease      # or bundleStdRelease for Play
-./gradlew assembleTlsRelease
 ./gradlew assembleVpnRelease
 ./gradlew assembleStdDebug        # emulator (x86_64 included in debug)
 ```
@@ -44,16 +48,17 @@ Firebase: `app/google-services.json` must contain a client for `vn.tekomi.miphon
 flavor additionally needs a client for `vn.tekomi.miphone.vpn` (put a file in
 `app/src/vpn/google-services.json` or add the client to the main file). Neither file is committed.
 
-## TLS + SRTP (`tls`, `vpn`)
+## TLS + SRTP (modes `tls` and `vpn`)
 
-- New installs: the login screen defaults to TLS; `media_encryption=srtp`,
-  `media_encryption_mandatory=1`, `verify_server_certs=1`, `verify_server_cn=1`.
+- The login screen default transport follows the mode (standard TCP, tls/vpn TLS);
+  the mode sets `media_encryption=srtp`, `media_encryption_mandatory=1`, `verify_server_certs=1`,
+  `verify_server_cn=1`.
 - Existing Tekomi accounts (`@td1.tekomi.vn`) on UDP/TCP are moved to TLS at start-up
   (`SecureSip.migrateAccounts`), port 5060 is dropped so TLS uses 5061.
 - Requires the PBX to listen on TLS 5061 with a certificate valid for `td1.tekomi.vn` and to
   accept SDES-SRTP. Calls to peers without SRTP fail (mandatory encryption).
 
-## VPN (`vpn`)
+## VPN (mode `vpn`, flavor `vpn`)
 
 - Split tunnel: only the networks in `AllowedIPs` (normally `10.99.0.1/32`) go through
   WireGuard; the rest of the phone's traffic is untouched. `PersistentKeepalive = 25`.

@@ -31,8 +31,8 @@ The full list is in the git history on top of tag `6.2.11`. In short:
 
 ## Build variants
 
-There are three flavors, `std` (as before), `tls` (SIP over TLS + mandatory SRTP) and `vpn`
-(`tls` + embedded WireGuard). See [VARIANTS.md](VARIANTS.md). Third-party licenses:
+There are two flavors: `std` (app miPhone: connection modes Standard / TLS) and `vpn` (app
+miPhone VPN: Standard / TLS / VPN with embedded WireGuard). The mode is chosen in the app. See [VARIANTS.md](VARIANTS.md). Third-party licenses:
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 
 ## Building
@@ -40,7 +40,7 @@ There are three flavors, `std` (as before), `tls` (SIP over TLS + mandatory SRTP
 Requirements: JDK 17+, Android SDK with platform 37.
 
 ```bash
-./gradlew assembleStdDebug    # or assembleTlsDebug / assembleVpnDebug
+./gradlew assembleStdDebug    # or assembleVpnDebug
 ```
 
 Push notifications need a Firebase `app/google-services.json` for `vn.tekomi.miphone`.

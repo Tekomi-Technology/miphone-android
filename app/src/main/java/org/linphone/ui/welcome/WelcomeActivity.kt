@@ -63,6 +63,7 @@ class WelcomeActivity : GenericActivity() {
 
         binding = DataBindingUtil.setContentView(this, R.layout.welcome_activity)
         binding.lifecycleOwner = this
+        refreshConnectionButton = org.linphone.variant.ConnectionModeButton.attach(this)
 
         ViewCompat.setOnApplyWindowInsetsListener(binding.root) { v, windowInsets ->
             val insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
@@ -93,8 +94,11 @@ class WelcomeActivity : GenericActivity() {
         }
     }
 
+    private var refreshConnectionButton: () -> Unit = {}
+
     override fun onResume() {
         super.onResume()
+        refreshConnectionButton()
         viewPager.registerOnPageChangeCallback(pageChangedCallback)
     }
 

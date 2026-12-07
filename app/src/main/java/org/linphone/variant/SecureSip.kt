@@ -1,5 +1,5 @@
 /*
- * Shared by the "tls" and "vpn" variants: TLS signalling + mandatory SRTP (SDES).
+ * "TLS" connection mode (and the TLS part of the "VPN" mode): TLS signalling + mandatory SRTP (SDES).
  * SPDX-License-Identifier: GPL-3.0-or-later
  */
 package org.linphone.variant
@@ -22,6 +22,13 @@ object SecureSip {
         core.verifyServerCertificates(true)
         core.verifyServerCn(true)
         Log.i("$TAG SRTP mandatory, server certificate verification on")
+    }
+
+    /** Leaving the TLS / VPN modes: media encryption goes back to "none", not mandatory. */
+    fun resetToStandard(core: Core) {
+        core.mediaEncryption = MediaEncryption.None
+        core.isMediaEncryptionMandatory = false
+        Log.i("$TAG Standard mode: media encryption none, not mandatory")
     }
 
     /** Moves Tekomi accounts still on UDP/TCP to TLS (default port 5061). */

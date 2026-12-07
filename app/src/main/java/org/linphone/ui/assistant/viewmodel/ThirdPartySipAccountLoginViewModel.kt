@@ -155,9 +155,14 @@ class ThirdPartySipAccountLoginViewModel
         coreContext.postOnCoreThread {
             domain.postValue(corePreferences.thirdPartySipAccountDefaultDomain)
 
-            val defaultTransport = corePreferences.thirdPartySipAccountDefaultTransport.uppercase(
-                Locale.getDefault()
-            )
+            // Default transport follows the connection mode: Standard -> TCP, TLS / VPN -> TLS.
+            val defaultTransport = if (org.linphone.variant.ConnectionMode.get(coreContext.context) ==
+                org.linphone.variant.ConnectionMode.STANDARD
+            ) {
+                TransportType.Tcp.name.uppercase(Locale.getDefault())
+            } else {
+                TransportType.Tls.name.uppercase(Locale.getDefault())
+            }
             val index = if (defaultTransport.isNotEmpty()) {
                 availableTransports.indexOf(defaultTransport)
             } else {

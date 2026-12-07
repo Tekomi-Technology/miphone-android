@@ -15,6 +15,7 @@ import org.linphone.LinphoneApplication.Companion.coreContext
 import org.linphone.core.Core
 import org.linphone.core.Factory
 import org.linphone.core.tools.Log
+import org.linphone.variant.ConnectionMode
 import org.linphone.variant.SecureSip
 
 object VpnController {
@@ -48,10 +49,18 @@ object VpnController {
         // Android "Always-on VPN": the system starts our VpnService, we bring the saved profile up.
         GoBackend.setAlwaysOnCallback {
             Log.i("$TAG Always-on start requested by the system")
-            store.enabled = true
-            executor.execute { ensureUpBlocking() }
+            // Only in VPN mode: the user chooses the connection mode in the app.
+            if (ConnectionMode.get(appContext) == ConnectionMode.VPN) {
+                store.enabled = true
+                executor.execute { ensureUpBlocking() }
+            }
         }
         store.load()?.let { SecureSip.exemptHosts.add(it.sipHost) }
+    }
+
+    fun hasProfile(context: Context): Boolean {
+        init(context)
+        return store.load() != null
     }
 
     fun isUp(): Boolean = ::backend.isInitialized && backend.getState(tunnel) == Tunnel.State.UP
@@ -116,6 +125,9 @@ object VpnController {
     }
 
     fun removeProfile() {
+        if (::appContext.isInitialized && ConnectionMode.get(appContext) == ConnectionMode.VPN) {
+            ConnectionMode.switchTo(appContext, ConnectionMode.TLS)
+        }
         setEnabled(false)
         store.clear()
     }

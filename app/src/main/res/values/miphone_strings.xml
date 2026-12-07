@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="connection_title">Connection</string>
+    <string name="connection_intro">Choose how miPhone connects to the PBX. The change applies immediately, no restart needed.</string>
+    <string name="connection_mode_standard">Standard</string>
+    <string name="connection_mode_standard_desc">SIP over TCP/UDP (port 5060). Media encryption is optional.</string>
+    <string name="connection_mode_tls">TLS</string>
+    <string name="connection_mode_tls_desc">SIP over TLS (port 5061) with server certificate checks and mandatory SRTP media encryption. The other party must support SRTP, otherwise calls will fail.</string>
+    <string name="connection_mode_vpn">VPN</string>
+    <string name="connection_mode_vpn_desc">TLS + SRTP, and SIP goes through a private WireGuard tunnel to the PBX (only PBX traffic uses the VPN).</string>
+    <string name="connection_vpn_needs_profile">VPN is not set up yet. Scan the QR code or enter the code from the PBX web portal first.</string>
+    <string name="connection_setup_vpn">Set up VPN</string>
+    <string name="connection_manage_vpn">VPN settings</string>
+    <string name="connection_button_label">Connection: %s</string>
+    <string name="connection_mode_standard_short">Standard</string>
+    <string name="connection_mode_tls_short">TLS</string>
+    <string name="connection_mode_vpn_short">VPN</string>
+</resources>

@@ -116,18 +116,13 @@ android {
     }
 
     // miPhone variants (see VARIANTS.md):
-    //  std: current behaviour (UDP/TCP 5060, no VPN code)
-    //  tls: SIP over TLS 5061 + mandatory SRTP (no VPN code)
-    //  vpn: tls + embedded WireGuard (separate application id, VpnService only in this flavor)
+    //  std: miPhone app, connection modes Standard / TLS (no VPN code or permission)
+    //  vpn: miPhone VPN app (separate application id, VpnService only in this flavor), modes Standard / TLS / VPN
     flavorDimensions += "variant"
     productFlavors {
         create("std") {
             dimension = "variant"
             isDefault = true
-        }
-        create("tls") {
-            dimension = "variant"
-            versionNameSuffix = "-tls"
         }
         create("vpn") {
             dimension = "variant"
@@ -220,13 +215,6 @@ android {
             }
             buildConfigField("Boolean", "CRASHLYTICS_ENABLED", crashlyticsAvailable.toString())
         }
-    }
-
-    sourceSets {
-        getByName("tls").java.srcDir("src/secure/java")
-        getByName("tls").assets.srcDir("src/secure/assets")
-        getByName("vpn").java.srcDir("src/secure/java")
-        getByName("vpn").assets.srcDir("src/secure/assets")
     }
 
     compileOptions {

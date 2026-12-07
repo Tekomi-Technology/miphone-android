@@ -52,6 +52,12 @@ class AssistantActivity : GenericActivity() {
     }
 
     private lateinit var binding: AssistantActivityBinding
+    private var refreshConnectionButton: () -> Unit = {}
+
+    override fun onResume() {
+        super.onResume()
+        refreshConnectionButton()
+    }
 
     private val backPressedCallback = object : OnBackPressedCallback(true) {
         override fun handleOnBackPressed() {
@@ -69,6 +75,7 @@ class AssistantActivity : GenericActivity() {
         binding = DataBindingUtil.setContentView(this, R.layout.assistant_activity)
         binding.lifecycleOwner = this
         setUpToastsArea(binding.toastsArea)
+        refreshConnectionButton = org.linphone.variant.ConnectionModeButton.attach(this)
 
         ViewCompat.setOnApplyWindowInsetsListener(binding.assistantNavContainer) { v, windowInsets ->
             val insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
