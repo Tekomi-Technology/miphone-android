@@ -106,7 +106,7 @@ android {
         applicationId = packageName
         minSdk = 28 // Android 9 (Pie)
         targetSdk = 37 // Android 17 (Cinnamon Bun)
-        versionCode = 20000 // miPhone 2.0.0 (Linphone 6.2.11)
+        versionCode = 20100 // miPhone 2.0.0 (Linphone 6.2.11)
         versionName = "2.0.0"
 
         ndk {
